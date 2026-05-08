@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Banking System - Login Form</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #f2f2f2;
+        margin: 0;
+      }
+
+      .box {
+        width: 350px;
+        margin: 60px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #003366;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background: #003366;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #0055aa;
+      }
+
+      .link {
+        text-align: center;
+        margin-top: 10px;
+        color: #003366;
+        cursor: pointer;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box" id="signupForm">
+      <h2>Sign Up</h2>
+
+      <input type="text" id="fname" placeholder="First Name" />
+      <input type="text" id="lname" placeholder="Second Name" />
+      <input type="email" id="email" placeholder="Email Address" />
+      <input type="text" id="su_username" placeholder="Username" />
+      <input type="password" id="su_password" placeholder="Password" />
+
+      <button onclick="signup()">Create Account</button>
+
+      <div class="link" onclick="showLogin()">
+        Already have an account? Login
+      </div>
+    </div>
+
+    <div class="box hidden" id="loginForm">
+      <h2>Login</h2>
+
+      <input type="text" id="li_username" placeholder="Username" />
+      <input type="password" id="li_password" placeholder="Password" />
+
+      <button onclick="login()">Login</button>
+
+      <div class="link" onclick="showSignup()">Create new account</div>
+    </div>
+
+    <script>
+      let user = {};
+
+      function showLogin() {
+        document.getElementById("signupForm").classList.add("hidden");
+        document.getElementById("loginForm").classList.remove("hidden");
+      }
+
+      function showSignup() {
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("signupForm").classList.remove("hidden");
+      }
+
+      function signup() {
+        user = {
+          fname: document.getElementById("fname").value,
+          lname: document.getElementById("lname").value,
+          email: document.getElementById("email").value,
+          username: document.getElementById("su_username").value,
+          password: document.getElementById("su_password").value,
+        };
+
+        if (
+          user.fname &&
+          user.lname &&
+          user.email &&
+          user.username &&
+          user.password
+        ) {
+          alert("Account created successfully!");
+          showLogin();
+        } else {
+          alert("Please fill all fields!");
+        }
+      }
+
+      function login() {
+        let username = document.getElementById("li_username").value;
+        let password = document.getElementById("li_password").value;
+
+        if (username === user.username && password === user.password) {
+          alert("Login successful! Welcome " + user.fname);
+          window.location.href = "HOME.html";
+        } else {
+          alert("Wrong username or password!");
+        }
+      }
+    </script>
+  </body>
+</html>

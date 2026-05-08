@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bank Features</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #f5f5f5;
+        text-align: center;
+      }
+
+      .navbar {
+        background: #003366;
+        padding: 15px;
+      }
+
+      .navbar a,
+      .navbar button {
+        color: white;
+        margin: 0 10px;
+        text-decoration: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        padding: 20px;
+      }
+
+      .card {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+      }
+
+      input {
+        width: 90%;
+        padding: 8px;
+        margin: 5px;
+      }
+
+      button {
+        padding: 8px 12px;
+        background: #003366;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      h2 {
+        color: #003366;
+      }
+
+      .history {
+        width: 80%;
+        margin: auto;
+        background: white;
+        padding: 10px;
+        border-radius: 10px;
+        text-align: left;
+      }
+
+      .footer {
+        background: #003366;
+        color: white;
+        padding: 10px;
+        margin-top: 20px;
+      }
+
+      #receiptContainer {
+        width: 70%;
+        margin: 30px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        display: none;
+        border: 2px solid #003366;
+      }
+
+      #receiptContainer.show {
+        display: block;
+      }
+
+      .receipt-header {
+        text-align: center;
+        border-bottom: 2px solid #003366;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+      }
+
+      .receipt-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .receipt-row strong {
+        color: #003366;
+      }
+
+      .receipt-footer {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 2px solid #003366;
+        font-weight: bold;
+        color: #003366;
+      }
+
+      .receipt-buttons {
+        text-align: center;
+        margin-top: 15px;
+      }
+
+      .receipt-buttons button {
+        margin: 5px;
+        padding: 10px 20px;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        .container,
+        .history,
+        h2:first-of-type,
+        h3 {
+          display: none;
+        }
+
+        #receiptContainer {
+          width: 100%;
+          margin: 0;
+          padding: 20px;
+          box-shadow: none;
+          display: block !important;
+        }
+
+        .receipt-buttons {
+          display: none;
+        }
+
+        #receiptContainer.show {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Balance: <span id="balance">0</span> RWF</h2>
+
+    <div class="container">
+      <div class="card">
+        <h3>Deposit</h3>
+        <input type="number" id="depositAmount" placeholder="Amount" />
+        <button onclick="deposit()">Deposit</button>
+      </div>
+
+      <div class="card">
+        <h3>Withdraw</h3>
+        <input type="number" id="withdrawAmount" placeholder="Amount" />
+        <button onclick="withdraw()">Withdraw</button>
+      </div>
+
+      <div class="card">
+        <h3>Transfer</h3>
+        <input type="text" id="receiverName" placeholder="Receiver Name" />
+        <input type="number" id="transferAmount" placeholder="Amount" />
+        <button onclick="transfer()">Transfer</button>
+      </div>
+
+      <div class="card">
+        <h3>Show Balance</h3>
+        <button onclick="updateUI()">Refresh</button>
+      </div>
+    </div>
+
+    <h3>Transaction History</h3>
+    <div class="history">
+      <ul id="history"></ul>
+    </div>
+
+    <div id="receiptContainer">
+      <div class="receipt-header">
+        <h2>✓ TRANSFER RECEIPT</h2>
+        <p>Nova Bank System</p>
+      </div>
+
+      <div class="receipt-row">
+        <strong>Transaction Type:</strong>
+        <span id="receiptType">Transfer</span>
+      </div>
+
+      <div class="receipt-row">
+        <strong>Receiver Name:</strong>
+        <span id="receiptName">-</span>
+      </div>
+
+      <div class="receipt-row">
+        <strong>Amount:</strong>
+        <span id="receiptAmount">RWF 0</span>
+      </div>
+
+      <div class="receipt-row">
+        <strong>Transaction ID:</strong>
+        <span id="receiptID">TX-000000</span>
+      </div>
+
+      <div class="receipt-row">
+        <strong>Date & Time:</strong>
+        <span id="receiptDate">-</span>
+      </div>
+
+      <div class="receipt-row">
+        <strong>Sender Name:</strong>
+        <span id="receiptSender">-</span>
+      </div>
+
+      <div class="receipt-row">
+        <strong>Remaining Balance:</strong>
+        <span id="receiptBalance">RWF 0</span>
+      </div>
+
+      <div class="receipt-footer">Thank you for using Nova Bank System</div>
+
+      <div class="receipt-buttons">
+        <button onclick="printReceipt()">Print Receipt</button>
+        <button onclick="newReceipt()">New Transaction</button>
+      </div>
+    </div>
+    <button onclick="clearHistory()">Clear All History</button>
+
+    <script>
+      let currentUser = localStorage.getItem("currentUser") || "User";
+      let balance = Number(localStorage.getItem("balance")) || 0;
+      let history = JSON.parse(localStorage.getItem("history")) || [];
+      let transactionCount =
+        Number(localStorage.getItem("transactionCount")) || 0;
+
+      function updateUI() {
+        document.getElementById("balance").innerText = balance;
+        localStorage.setItem("balance", balance);
+        showHistory();
+      }
+
+      function saveHistory(text) {
+        history.push(text);
+        localStorage.setItem("history", JSON.stringify(history));
+        showHistory();
+      }
+
+      function showHistory() {
+        let list = document.getElementById("history");
+        list.innerHTML = "";
+
+        history.forEach((item) => {
+          let li = document.createElement("li");
+          li.innerText = item;
+          list.appendChild(li);
+        });
+      }
+
+      function generateTransactionID() {
+        transactionCount++;
+        localStorage.setItem("transactionCount", transactionCount);
+        return "TX-" + String(transactionCount).padStart(6, "0");
+      }
+
+      function getCurrentDateTime() {
+        const now = new Date();
+        const date = now.toLocaleDateString();
+        const time = now.toLocaleTimeString();
+        return date + " " + time;
+      }
+
+      function deposit() {
+        let amount = Number(document.getElementById("depositAmount").value);
+
+        if (amount > 0) {
+          balance += amount;
+          updateUI();
+          saveHistory("Deposited RWF " + amount);
+          document.getElementById("depositAmount").value = "";
+          alert("Deposit successful!");
+        } else {
+          alert("Invalid amount!");
+        }
+      }
+
+      function withdraw() {
+        let amount = Number(document.getElementById("withdrawAmount").value);
+
+        if (amount > 0 && amount <= balance) {
+          balance -= amount;
+          updateUI();
+          saveHistory("Withdrew RWF " + amount);
+          document.getElementById("withdrawAmount").value = "";
+          alert("Withdrawal successful!");
+        } else {
+          alert("Not enough balance!");
+        }
+      }
+
+      function transfer() {
+        let receiverName = document.getElementById("receiverName").value;
+        let amount = Number(document.getElementById("transferAmount").value);
+
+        if (!receiverName || receiverName.trim() === "") {
+          alert("Please enter receiver name!");
+          return;
+        }
+
+        if (amount > 0 && amount <= balance) {
+          balance -= amount;
+          updateUI();
+          saveHistory("Transferred RWF " + amount + " to " + receiverName);
+
+          let txID = generateTransactionID();
+          let dateTime = getCurrentDateTime();
+
+          document.getElementById("receiptName").innerText = receiverName;
+          document.getElementById("receiptAmount").innerText =
+            "RWF " + amount.toLocaleString();
+          document.getElementById("receiptID").innerText = txID;
+          document.getElementById("receiptDate").innerText = dateTime;
+          document.getElementById("receiptSender").innerText = currentUser;
+          document.getElementById("receiptBalance").innerText =
+            "RWF " + balance.toLocaleString();
+          document.getElementById("receiptContainer").classList.add("show");
+
+          document.getElementById("receiverName").value = "";
+          document.getElementById("transferAmount").value = "";
+        } else {
+          alert("Transfer failed! Check amount and balance!");
+        }
+      }
+
+      function printReceipt() {
+        let pageElements = document.querySelectorAll(
+          "h2:first-of-type, h3, .container, .history, .navbar",
+        );
+        pageElements.forEach((el) => {
+          el.style.display = "none";
+        });
+
+        document.getElementById("receiptContainer").style.display = "block";
+
+        setTimeout(function () {
+          window.print();
+          setTimeout(function () {
+            pageElements.forEach((el) => {
+              el.style.display = "";
+            });
+          }, 500);
+        }, 300);
+      }
+
+      function newReceipt() {
+        document.getElementById("receiptContainer").classList.remove("show");
+        document.getElementById("receiverName").value = "";
+        document.getElementById("transferAmount").value = "";
+      }
+      window.addEventListener("load", function () {
+        updateUI();
+      });
+    </script>
+  </body>
+</html>

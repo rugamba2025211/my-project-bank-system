@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA BANK SYSTEM APPLICATION</title>
+
+    <link rel="shortcut icon" href="c:\Users\APADE\Desktop\logo.png="image/x-icon" />
+
+    <style>
+.footer {
+    background: #1f2021;
+    color: #1d1b1b94;
+    padding: 5px 10px 10px;
+    margin-top:20px;
+}
+
+.footer-container {
+    display: grid;
+    margin-bottom: 10px;
+    color: #ffc107;
+}
+
+.footer-section p,
+.footer-section ul li {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #d1d9e6;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li a {
+    color: #d1d9e6;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #ffc107;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top:5px;
+    padding-top:5px;
+    border-top: 1px solid rgba(95,95,0.2);
+}
+
+.footer-bottom p {
+    font-size: 10px;
+    color: #b0b8c4;
+}
+ 
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(to right, #121111eb, #163402da, #0e1923);
+        color: white;
+        padding-top: 80px;
+      }
+
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 50, 0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding: 15px;
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+      }
+
+      .navbar a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        transition: 0.3s;
+        font-weight: bold;
+      }
+
+      .navbar a:hover {
+        background: white;
+        color: darkblue;
+      }
+
+      
+      .logo {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid white;
+        position: fixed;
+        top: 10px;
+        left: 20px;
+        z-index: 1100;
+      }
+
+      
+      header {
+        text-align: center;
+        padding: 80px 20px 30px;
+      }
+
+      header h1 {
+        font-size: 40px;
+        margin: 0;
+        text-shadow: 2px 2px 10px black;
+      }
+
+      header p {
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      
+      .container {
+        width: 90%;
+        margin: auto;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      
+      .text {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .my-paragraph {
+        font-size: 18px;
+        line-height: 1.7;
+        text-align: justify;
+      }
+
+      
+      .image {
+        flex: 1;
+        min-width: 300px;
+      }
+
+      .image img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        transition: 0.3s;
+      }
+
+      .image img:hover {
+        transform: scale(1.03);
+      }
+
+      
+      .section-title {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 22px;
+        color: black;
+        font-weight: bold;
+      }
+      .left-icons {
+        display: flex;
+        align-items: center;
+      }
+      .notification {
+        position: relative;
+        font-size: 22px;
+        cursor: pointer;
+        color: white;
+      }
+      .badge {
+        position: absolute;
+        top: -5px;
+        right: -10px;
+        background: red;
+        color: white;
+        font-size: 12px;
+        padding: 3px 6px;
+        border-radius: 50%;
+      }
+      
+      .slider {
+        position: relative;
+        width: 100%;
+        max-width: 900px;
+        margin: auto;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+
+      .slides {
+        position: relative;
+      }
+
+      .slide {
+        width: 100%;
+        display: none;
+        height: 100%;
+      }
+
+      .slide.active {
+        display: block;
+      }
+
+      
+      .prev,
+      .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        font-size: 18px;
+      }
+
+      .prev {
+        left: 10px;
+      }
+      .next {
+        right: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    
+    <img src="c:\Users\APADE\Desktop\logo.png" class="logo" />
+
+    
+    <div class="navbar">
+      <a href="HOME.html">HOME</a>
+      <a href="FEATURES.html">FEATURES</a>
+      <a href="ABOUT.html">ABOUT</a>
+      <a href="CONTACT.html">CONTACT</a>
+      <a href="LOGOUT.html">LOGOUT</a>
+      
+      
+    </div>
+     <div class="slider">
+      <div class="slides">
+        
+        <img src="c:\Users\APADE\Desktop\bankingoriginal3.PNG" class="slide active" />
+        <img src="c:\Users\APADE\Desktop\bankingorigina4.PNG" class="slide active" />
+        <img src="c:\Users\APADE\Desktop\newpicture2.PNG" class="slide active" /> 
+         <img src="c:\Users\APADE\Desktop\new banking picture 1.PNG" class="slide active" /> 
+
+         
+         
+           
+      </div>
+
+    <header>
+      <h1>WELCOME TO MY ONLINE BANKING SYSTEM APPLICATION</h1>
+      <p>Discusses about dealing with online banking services</p>
+    </header>
+
+    
+    <div class="container">
+      <div class="section-title>Description about online banking services</div>
+
+      <div class="row">
+        <div class="text">
+          <p class="my-paragraph">
+        An online banking system is a digital platform that allows users to access and manage their bank accounts through the internet.
+
+It enables customers to perform financial activities without visiting a physical bank branch. Through a website or mobile app, users can check account balances, transfer money, deposit or withdraw funds, view transaction history, and manage personal banking information.
+
+The system is designed to be secure, fast, and convenient, using authentication methods like passwords, PINs, or two-factor verification to protect user data.
+<section class="services">
+
+  <h2>Our Services</h2>
+
+  <div class="services-row">
+
+    <div class="service">
+      <div class="icon"></div>
+      <h3>Fund Transfer</h3>
+      <p>Transfer money to other accounts securely.</p>
+      
+    </div>
+
+    <div class="service">
+      <div class="icon"></div>
+      <h3>Pay Bills</h3>
+      <p>Pay your utility bills quickly and easily.</p>
+      
+    </div>
+
+    <div class="service">
+      <div class="icon"></div>
+      <h3>Account Overview</h3>
+      <p>View your balance and transactions in real time.</p>
+      
+    </div>
+
+    <div class="service">
+      <div class="icon"></div>
+      <h3>Mobile Banking</h3>
+      <p>Bank on the go with your mobile device.</p>
+  
+    </div>
+
+  </div>
+  <button onclick="window.location.href='LOGOUT.html'">Logout</button>
+
+</section>
+          </p>
+        </div>
+
+        <div class="image">
+          <img src="banner.png" alt="online banking system" />
+        </div>
+      </div>
+    </div>
+  
+    <script>
+      
+      let index = 0;
+      const slides = document.querySelectorAll(".slide");
+
+      function showSlide(i) {
+        slides.forEach((slide) => slide.classList.remove("active"));
+
+        index = (i + slides.length) % slides.length;
+        slides[index].classList.add("active");
+      }
+
+      function changeSlide(step) {
+        showSlide(index + step);
+      }
+
+      
+      setInterval(() => {
+        changeSlide(1);
+      }, 3000);
+
+      
+      showSlide(0);
+    
+    </script>
+  </body>
+  <footer>
+    <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section"><div class="footer-bottom">
+        <p>&copy; 2026 MyBank. All Rights Reserved.</p>
+    </div>
+</footer></div>
+  
+</html>

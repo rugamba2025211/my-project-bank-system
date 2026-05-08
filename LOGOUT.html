@@ -1,0 +1,61 @@
+!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Logged Out</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: #f2f2f2;
+        margin: 0;
+      }
+
+      .box {
+        width: 350px;
+        margin: 100px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      h2 {
+        color: #003366;
+      }
+
+      p {
+        color: #666;
+        font-size: 16px;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 20px;
+        background: #003366;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background: #0055aa;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>You have been logged out</h2>
+      <p>Thank you for using our banking system</p>
+      <button onclick="goToSignup()">Back to Signup/Login</button>
+    </div>
+
+    <script>
+      function goToSignup() {
+        window.location.href = "PAGELOGIN.html";
+      }
+    </script>
+  </body>
+</html>
